@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Tanu — Happy 3 Months &amp; Merry Christmas</title>
+
+  <!-- Google Fonts: Dancing Script (romantic headings) & Quicksand (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-cream: #FFF7F2;
+      --bg-blush: #FFEBE2;
+      --pink: #F48FB1;
+      --pink-soft: #FAD2E1;
+      --berry: #C6284F;
+      --berry-dark: #9B1C3C;
+      --pine: #2E5A44;
+      --pine-light: #3E785B;
+      --gold: #D4AF37;
+      --gold-light: #F3DF98;
+      --ink: #3B282C;
+      --ink-soft: #6E5459;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(244, 143, 177, 0.20), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(212, 175, 55, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(46, 90, 68, 0.10), transparent 45%),
+        linear-gradient(165deg, var(--bg-cream) 0%, #FFF1EB 55%, var(--bg-blush) 100%);
+      touch-action: manipulation;
+    }
+
+    .font-script {
+      font-family: 'Dancing Script', 'Brush Script MT', cursive;
+    }
+
+    /* ---------------- Ambient Snowfall Canvas ---------------- */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ---------------- Fairy Lights ---------------- */
+    .fairy-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 38px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 12px;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .fairy-wire {
+      position: absolute;
+      top: 0;
+      left: -2%;
+      right: -2%;
+      height: 18px;
+      border-bottom: 1.5px solid rgba(46, 90, 68, 0.35);
+      border-radius: 50%;
+    }
+
+    .bulb-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .bulb-cap {
+      width: 6px;
+      height: 5px;
+      background: var(--pine);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      animation: twinkle 2.4s ease-in-out infinite alternate;
+    }
+
+    .bulb.gold {
+      background: #FFE89E;
+      box-shadow: 0 0 10px 2px rgba(212, 175, 55, 0.75);
+    }
+    .bulb.pink {
+      background: #FFC1D6;
+      box-shadow: 0 0 10px 2px rgba(244, 143, 177, 0.75);
+      animation-delay: 0.6s;
+    }
+    .bulb.berry {
+      background: #FF8DA6;
+      box-shadow: 0 0 10px 2px rgba(198, 40, 79, 0.65);
+      animation-delay: 1.2s;
+    }
+    .bulb.green {
+      background: #9FE0BE;
+      box-shadow: 0 0 10px 2px rgba(46, 90, 68, 0.55);
+      animation-delay: 1.8s;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* ---------------- Mute Toggle Button ---------------- */
+    #soundToggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 40;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(255, 252, 249, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(212, 175, 55, 0.48);
+      color: var(--pine);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(59, 40, 44, 0.12);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    #soundToggle:hover {
+      transform: scale(1.07);
+      background: #ffffff;
+    }
+
+    #soundToggle:active {
+      transform: scale(0.94);
+    }
+
+    /* ---------------- Stage Wrapper & Transitions ---------------- */
+    .stage-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 52px 16px 28px;
+    }
+
+    .stage {
+      display: none;
+      width: 100%;
+      max-width: 460px;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage.active {
+      display: flex;
+    }
+
+    .stage.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ---------------- Particle Layer (DOM burst) ---------------- */
+    #burstLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .burst-particle {
+      position: fixed;
+      font-size: 20px;
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: burstFly var(--dur, 1s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+      }
+      75% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(var(--rot, 25deg));
+      }
+    }
+
+    /* ---------------- STAGE 1: SHOOT THE HEARTS GAME ---------------- */
+    .game-card {
+      width: 100%;
+      background: rgba(255, 252, 249, 0.90);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      border-radius: 26px;
+      padding: 14px;
+      box-shadow:
+        0 18px 42px rgba(59, 40, 44, 0.11),
+        0 2px 10px rgba(244, 143, 177, 0.22);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(244, 143, 177, 0.22);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pink) 0%, var(--berry) 62%, var(--gold) 100%);
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 10px rgba(198, 40, 79, 0.35);
+    }
+
+    .game-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: min(56dvh, 380px);
+      min-height: 290px;
+      border-radius: 18px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 22% 16%, rgba(255, 228, 236, 0.85), transparent 52%),
+        radial-gradient(circle at 82% 84%, rgba(243, 223, 152, 0.30), transparent 50%),
+        linear-gradient(180deg, #FFFBF7 0%, #FCEEE7 100%);
+      border: 1.5px dashed rgba(212, 175, 55, 0.48);
+      touch-action: none;
+      user-select: none;
+      cursor: crosshair;
+    }
+
+    #heartGameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .pop-label {
+      position: absolute;
+      pointer-events: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--berry-dark);
+      background: rgba(255, 253, 250, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.52);
+      padding: 2px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(59, 40, 44, 0.14);
+      transform: translate(-50%, -50%);
+      animation: popUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      z-index: 6;
+      white-space: nowrap;
+    }
+
+    @keyframes popUp {
+      0% { opacity: 0; transform: translate(-50%, -25%) scale(0.7); }
+      22% { opacity: 1; transform: translate(-50%, -70%) scale(1.08); }
+      100% { opacity: 0; transform: translate(-50%, -160%) scale(0.95); }
+    }
+
+    .unlock-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 249, 244, 0.90);
+      backdrop-filter: blur(5px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.38s ease;
+      z-index: 8;
+    }
+
+    .unlock-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ---------------- STAGE 2: 3-TAP GIFT BOX ---------------- */
+    .gift-btn {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 28px 24px 16px;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.2s ease;
+    }
+
+    .gift-btn:active {
+      transform: scale(0.96);
+    }
+
+    .gift-box {
+      position: relative;
+      width: 170px;
+      height: 150px;
+      margin: 0 auto;
+      transform-origin: center bottom;
+    }
+
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 148px;
+      height: 112px;
+      border-radius: 8px 8px 14px 14px;
+      background: linear-gradient(145deg, #D9345B 0%, var(--berry) 55%, var(--berry-dark) 100%);
+      box-shadow:
+        0 18px 34px rgba(155, 28, 60, 0.28),
+        inset 0 -8px 16px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+    }
+
+    .gift-ribbon-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 26px;
+      background: linear-gradient(90deg, #C79E28 0%, var(--gold-light) 48%, #C79E28 100%);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 164px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #E24168 0%, var(--berry) 60%, var(--berry-dark) 100%);
+      box-shadow:
+        0 8px 18px rgba(59, 40, 44, 0.22),
+        inset 0 2px 4px rgba(255, 255, 255, 0.28);
+      z-index: 3;
+      transition: transform 0.65s cubic-bezier(0.34, 1.45, 0.64, 1), opacity 0.55s ease;
+    }
+
+    .gift-lid .gift-ribbon-v {
+      width: 28px;
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78px;
+      height: 34px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .bow-loop {
+      position: absolute;
+      top: 2px;
+      width: 36px;
+      height: 26px;
+      border: 6px solid var(--gold);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: rgba(243, 223, 152, 0.35);
+      box-shadow: inset 0 0 6px rgba(199, 158, 40, 0.4);
+    }
+
+    .bow-loop.left {
+      left: 2px;
+      transform: rotate(-18deg);
+    }
+
+    .bow-loop.right {
+      right: 2px;
+      transform: rotate(18deg);
+    }
+
+    .bow-knot {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      box-shadow: 0 2px 6px rgba(59, 40, 44, 0.25);
+    }
+
+    .gift-shadow {
+      width: 150px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(59, 40, 44, 0.18) 0%, transparent 72%);
+      margin: -6px auto 0;
+    }
+
+    .gift-box.shake-1 {
+      animation: giftShake1 0.45s ease;
+    }
+    .gift-box.shake-2 {
+      animation: giftShake2 0.5s ease;
+    }
+    .gift-box.open .gift-lid {
+      transform: translateX(-50%) translateY(-105px) rotate(-18deg) scale(1.04);
+      opacity: 0;
+    }
+
+    @keyframes giftShake1 {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-7deg) scale(1.03); }
+      55% { transform: rotate(7deg) scale(1.03); }
+      80% { transform: rotate(-3deg); }
+    }
+
+    @keyframes giftShake2 {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-11deg) scale(1.06); }
+      45% { transform: rotate(11deg) scale(1.06); }
+      70% { transform: rotate(-7deg) scale(1.04); }
+      88% { transform: rotate(4deg); }
+    }
+
+    .tap-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background: transparent;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .tap-dot.filled {
+      background: var(--berry);
+      border-color: var(--berry);
+      transform: scale(1.22);
+      box-shadow: 0 0 10px rgba(198, 40, 79, 0.4);
+    }
+
+    /* ---------------- STAGE 3: WAX-SEALED ENVELOPE ---------------- */
+    .envelope-btn {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 12px;
+      cursor: pointer;
+      outline: none;
+      perspective: 900px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 280px;
+      height: 186px;
+      border-radius: 12px;
+      background: #F6EBDC;
+      box-shadow:
+        0 20px 44px rgba(59, 40, 44, 0.16),
+        0 2px 8px rgba(212, 175, 55, 0.22);
+      transition: transform 0.28s ease;
+    }
+
+    .envelope-btn:hover .envelope {
+      transform: translateY(-4px);
+    }
+
+    /* Letter tucked inside */
+    .env-letter {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 152px;
+      border-radius: 10px;
+      background: #FFFDF9;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 2;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      box-shadow: 0 6px 18px rgba(59, 40, 44, 0.08);
+    }
+
+    /* Front pocket triangles */
+    .env-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .env-front::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0;
+      border-left: 140px solid #F2E2CD;
+      border-right: 140px solid #EEDBC4;
+      border-top: 98px solid transparent;
+      border-bottom: 94px solid #F8EFE3;
+    }
+
+    /* Top flap */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 104px;
+      transform-origin: top center;
+      z-index: 4;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      backface-visibility: visible;
+    }
+
+    .env-flap-shape {
+      width: 0;
+      height: 0;
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-top: 104px solid #F9F0E4;
+      filter: drop-shadow(0 4px 5px rgba(59, 40, 44, 0.12));
+    }
+
+    /* Berry heart wax seal */
+    .wax-seal {
+      position: absolute;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #E2446A 0%, var(--berry) 58%, var(--berry-dark) 100%);
+      border: 2px solid rgba(243, 223, 152, 0.55);
+      box-shadow:
+        0 6px 16px rgba(155, 28, 60, 0.42),
+        inset 0 2px 5px rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF6F0;
+      font-size: 22px;
+      z-index: 5;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      animation: sealPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 6px 16px rgba(155, 28, 60, 0.42), 0 0 0 0 rgba(244, 143, 177, 0.45); }
+      50% { box-shadow: 0 6px 18px rgba(155, 28, 60, 0.48), 0 0 0 10px rgba(244, 143, 177, 0); }
+    }
+
+    .envelope-btn.opening .wax-seal {
+      transform: translateX(-50%) scale(1.38) rotate(12deg);
+      opacity: 0;
+      animation: none;
+    }
+
+    .envelope-btn.opening .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-btn.opening .env-letter {
+      transform: translateY(-92px);
+    }
+
+    /* ---------------- STAGE 4: ROMANTIC CARD ---------------- */
+    .love-card {
+      position: relative;
+      width: 100%;
+      background: rgba(255, 253, 250, 0.96);
+      border: 1.5px solid rgba(212, 175, 55, 0.52);
+      border-radius: 26px;
+      padding: 28px 24px 26px;
+      box-shadow:
+        0 24px 52px rgba(59, 40, 44, 0.14),
+        0 0 0 6px rgba(255, 247, 242, 0.72);
+      overflow: hidden;
+    }
+
+    .card-ribbon-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--pine) 0%, var(--gold) 35%, var(--pink) 65%, var(--berry) 100%);
+    }
+
+    .hug-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #D9345B 0%, var(--berry) 60%, var(--berry-dark) 100%);
+      color: #FFF9F5;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      box-shadow:
+        0 10px 24px rgba(198, 40, 79, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .hug-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 28px rgba(198, 40, 79, 0.40);
+    }
+
+    .hug-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hug-btn.sent {
+      background: linear-gradient(135deg, var(--pine-light) 0%, var(--pine) 100%);
+      box-shadow: 0 10px 24px rgba(46, 90, 68, 0.32);
+    }
+
+    .replay-link {
+      background: none;
+      border: none;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      padding: 8px 14px;
+      transition: color 0.2s ease;
+    }
+
+    .replay-link:hover {
+      color: var(--berry);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(46, 90, 68, 0.95);
+      color: #FFF9F5;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(46, 90, 68, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Gentle Falling Snowflakes -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Twinkling Fairy Lights along the Top -->
+  <div class="fairy-lights" aria-hidden="true">
+    <div class="fairy-wire"></div>
+    <div class="bulb-wrap"><div class="bulb-cap"></div><div class="bulb gold"></div></div>
+    <div class="bulb-wrap"><div class="bulb-cap"></div><div class="bulb pink"></div></div>
+    <div class="bulb-wrap"><div class="bulb-cap"></div><div class="bulb berry"></div></div>
+    <div class="bulb-wrap"><div class="bulb-cap"></div><div class="bulb green"></div></div>
+    <div class="bulb-wrap"><div class="bulb-cap"></div><div class="bulb gold"></div></div>
+    <div class="bulb-wrap"><div class="bulb-cap"></div><div class="bulb pink"></div></div>
+    <div class="bulb-wrap"><div class="bulb-cap"></div><div class="bulb berry"></div></div>
+    <div class="bulb-wrap hidden sm:flex"><div class="bulb-cap"></div><div class="bulb green"></div></div>
+    <div class="bulb-wrap hidden sm:flex"><div class="bulb-cap"></div><div class="bulb gold"></div></div>
+    <div class="bulb-wrap hidden sm:flex"><div class="bulb-cap"></div><div class="bulb pink"></div></div>
+  </div>
+
+  <!-- Sound Mute / Unmute Button -->
+  <button id="soundToggle" type="button" aria-label="Toggle sound" title="Toggle sound">
+    <svg id="soundOnIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg id="soundOffIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <!-- DOM Particle Burst Container -->
+  <div id="burstLayer" aria-hidden="true"></div>
+
+  <!-- Main Interactive Stage Container -->
+  <main class="stage-wrapper">
+
+    <!-- ================= STAGE 1: SHOOT THE HEARTS MINI-GAME ================= -->
+    <section id="stage1" class="stage active visible">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide uppercase mb-2"
+            style="background: rgba(212,175,55,0.14); color: var(--pine); border: 1px solid rgba(212,175,55,0.38);">
+        December 25, 2026 &bull; For Tanu
+      </span>
+
+      <h1 class="font-script text-4xl sm:text-5xl mb-1" style="color: var(--berry-dark);">
+        Shoot the Hearts
+      </h1>
+      <p class="text-sm font-medium mb-3" style="color: var(--ink-soft);">
+        Tap a heart or shoot <span class="font-bold" style="color: var(--berry);">7 hearts</span> to unlock your gift!
+      </p>
+
+      <div class="game-card">
+        <!-- Progress Bar & Counter -->
+        <div class="flex flex-col gap-1.5 mb-3">
+          <div class="flex items-center justify-between text-xs font-bold px-1">
+            <span style="color: var(--pine);">Aim &amp; Tap to Shoot</span>
+            <span id="heartsCounter" style="color: var(--berry-dark);">Hearts Hit: 0 / 7</span>
+          </div>
+          <div class="progress-track" aria-label="Hearts hit progress">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Responsive Game Canvas -->
+        <div id="gameCanvasWrap" class="game-canvas-wrap" role="application" aria-label="Shoot the Hearts game">
+          <canvas id="heartGameCanvas"></canvas>
+
+          <div id="unlockOverlay" class="unlock-overlay">
+            <div class="text-4xl mb-2" aria-hidden="true">&#10024;&#128150;&#10024;</div>
+            <h2 class="font-script text-5xl mb-1" style="color: var(--berry-dark);">Unlocked!</h2>
+            <p class="text-sm font-semibold" style="color: var(--pine);">Opening your surprise gift...</p>
+          </div>
+        </div>
+
+        <p class="text-[11px] font-semibold mt-2.5" style="color: var(--ink-soft);">
+          Works on PC &amp; Mobile &bull; Tap right on any heart to shoot straight at it!
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= STAGE 2: 3-TAP GIFT BOX ================= -->
+    <section id="stage2" class="stage">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide uppercase mb-3"
+            style="background: rgba(212,175,55,0.14); color: var(--pine); border: 1px solid rgba(212,175,55,0.38);">
+        Unlocked &bull; Step 2 of 4
+      </span>
+
+      <h2 class="font-script text-4xl sm:text-5xl mb-2" style="color: var(--berry-dark);">
+        A Gift For You
+      </h2>
+      <p id="giftHint" class="text-sm font-semibold mb-3" style="color: var(--ink-soft);">
+        Tap the gift to unwrap it!
+      </p>
+
+      <!-- 3-Dot Indicator -->
+      <div class="flex items-center gap-2.5 mb-2" aria-label="Gift unwrap progress">
+        <span id="dot1" class="tap-dot"></span>
+        <span id="dot2" class="tap-dot"></span>
+        <span id="dot3" class="tap-dot"></span>
+      </div>
+
+      <!-- CSS-Illustrated Berry-Red & Gold Gift Box -->
+      <button id="giftBtn" class="gift-btn" type="button" aria-label="Tap to unwrap the gift box">
+        <div id="giftBox" class="gift-box">
+          <div class="gift-lid">
+            <div class="gift-bow">
+              <div class="bow-loop left"></div>
+              <div class="bow-loop right"></div>
+              <div class="bow-knot"></div>
+            </div>
+            <div class="gift-ribbon-v"></div>
+          </div>
+          <div class="gift-body">
+            <div class="gift-ribbon-v"></div>
+          </div>
+        </div>
+        <div class="gift-shadow"></div>
+      </button>
+    </section>
+
+    <!-- ================= STAGE 3: WAX-SEALED ENVELOPE ================= -->
+    <section id="stage3" class="stage">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide uppercase mb-3"
+            style="background: rgba(212,175,55,0.14); color: var(--pine); border: 1px solid rgba(212,175,55,0.38);">
+        Step 3 of 4 &bull; Love Letter
+      </span>
+
+      <h2 class="font-script text-4xl sm:text-5xl mb-2" style="color: var(--berry-dark);">
+        For Your Eyes Only
+      </h2>
+      <p class="text-sm font-semibold mb-5" style="color: var(--ink-soft);">
+        Tap the wax seal to open your letter
+      </p>
+
+      <button id="envelopeBtn" class="envelope-btn" type="button" aria-label="Tap the wax seal to open your letter">
+        <div class="envelope">
+          <div class="env-letter">
+            <p class="font-script text-2xl" style="color: var(--berry);">Dear Tanu,</p>
+            <p class="text-xs font-medium mt-1" style="color: var(--ink-soft);">Something special inside...</p>
+          </div>
+          <div class="env-front"></div>
+          <div class="env-flap">
+            <div class="env-flap-shape"></div>
+          </div>
+          <div class="wax-seal" aria-hidden="true">&#10084;</div>
+        </div>
+      </button>
+    </section>
+
+    <!-- ================= STAGE 4: ROMANTIC CARD ================= -->
+    <section id="stage4" class="stage">
+      <article class="love-card">
+        <div class="card-ribbon-top"></div>
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase mb-3"
+              style="background: rgba(46,90,68,0.09); color: var(--pine); border: 1px solid rgba(46,90,68,0.22);">
+          September 25, 2026 &ndash; December 25, 2026
+        </span>
+
+        <h2 class="font-script text-4xl sm:text-[2.85rem] leading-tight mb-2" style="color: var(--berry-dark);">
+          Happy 3 Months &amp; Merry Christmas, Tanu
+        </h2>
+
+        <div class="flex items-center justify-center gap-2 my-3" aria-hidden="true">
+          <span class="h-px w-12" style="background: rgba(212,175,55,0.5);"></span>
+          <span style="color: var(--gold); font-size: 14px;">&#10022; &#10084; &#10022;</span>
+          <span class="h-px w-12" style="background: rgba(212,175,55,0.5);"></span>
+        </div>
+
+        <div class="text-left text-[0.95rem] leading-relaxed space-y-3 mb-5" style="color: var(--ink);">
+          <p>
+            It's cold outside, and yet every thought of you pulls me somewhere warm and completely yours. Three months in, and I still can't get enough of you.
+          </p>
+          <p>
+            You have this quiet, dangerous hold on me, Baby. From our late-night talks that stretch until the world goes silent, to the private moments we share on video calls when it feels like no one else exists—you've made me hopelessly addicted to the sound of your voice and the way you look at me.
+          </p>
+          <p>
+            Merry Christmas and happy 3 months, my love. I don't just want you for tonight or this season—I want all of you, in every quiet hour still to come.
+          </p>
+          <p class="font-script text-2xl text-right pt-2" style="color: var(--berry-dark);">
+            Always yours, Aakhya
+          </p>
+        </div>
+
+        <button id="hugBtn" class="hug-btn" type="button">
+            <span aria-hidden="true">&#129303;</span>
+            <span id="hugBtnText">Send a Hug</span>
+          </button>
+
+          <button id="replayBtn" class="replay-link" type="button">
+            Play Again
+          </button>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+       * 1. Web Audio API — Gentle Cute Music-Box Chimes
+       * --------------------------------------------------------- */
+      let audioCtx = null;
+      let isMuted = false;
+
+      const soundToggle = document.getElementById('soundToggle');
+      const soundOnIcon = document.getElementById('soundOnIcon');
+      const soundOffIcon = document.getElementById('soundOffIcon');
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playChime(freq, delay = 0, duration = 0.55, volume = 0.05) {
+        if (isMuted) return;
+        try {
+          ensureAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime + delay;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.04);
+        } catch (err) {
+          // Ignore audio errors gracefully
+        }
+      }
+
+      function playMelody() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => playChime(n, idx * 0.09, 0.75, 0.048));
+      }
+
+      function playHugChord() {
+        const chord = [392.0, 493.88, 587.33, 783.99, 987.77];
+        chord.forEach((n, idx) => playChime(n, idx * 0.055, 0.9, 0.04));
+      }
+
+      soundToggle.addEventListener('click', () => {
+        isMuted = !isMuted;
+        soundOnIcon.style.display = isMuted ? 'none' : 'block';
+        soundOffIcon.style.display = isMuted ? 'block' : 'none';
+        if (!isMuted) playChime(659.25, 0, 0.35, 0.04);
+      });
+
+      /* ---------------------------------------------------------
+       * 2. Ambient Falling Snowflakes
+       * --------------------------------------------------------- */
+      const snowCanvas = document.getElementById('snowCanvas');
+      const sCtx = snowCanvas.getContext('2d');
+      let flakes = [];
+
+      function resizeSnow() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        snowCanvas.width = w * dpr;
+        snowCanvas.height = h * dpr;
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initSnow() {
+        resizeSnow();
+        const count = window.innerWidth < 640 ? 34 : 56;
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: 1.5 + Math.random() * 2.8,
+          vy: 0.45 + Math.random() * 0.9,
+          vx: (Math.random() - 0.5) * 0.4,
+          wobble: Math.random() * Math.PI * 2,
+          alpha: 0.35 + Math.random() * 0.5
+        }));
+      }
+
+      function animateSnow() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        sCtx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.wobble += 0.015;
+          f.x += f.vx + Math.sin(f.wobble) * 0.25;
+          f.y += f.vy;
+
+          if (f.y > h + 10) {
+            f.y = -10;
+            f.x = Math.random() * w;
+          }
+          if (f.x > w + 10) f.x = -10;
+          if (f.x < -10) f.x = w + 10;
+
+          sCtx.beginPath();
+          sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          sCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+          sCtx.fill();
+        }
+        requestAnimationFrame(animateSnow);
+      }
+
+      /* ---------------------------------------------------------
+       * 3. DOM Particle Bursts & Stage Helpers
+       * --------------------------------------------------------- */
+      const burstLayer = document.getElementById('burstLayer');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function createBurst(cx, cy, symbols, count = 16, radius = 140) {
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('span');
+          el.className = 'burst-particle';
+          el.textContent = symbols[i % symbols.length];
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const dist = radius * (0.45 + Math.random() * 0.75);
+          el.style.left = `${cx}px`;
+          el.style.top = `${cy}px`;
+          el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+          el.style.setProperty('--ty', `${Math.sin(angle) * dist - 20}px`);
+          el.style.setProperty('--rot', `${(Math.random() - 0.5) * 90}deg`);
+          el.style.setProperty('--dur', `${0.75 + Math.random() * 0.55}s`);
+          burstLayer.appendChild(el);
+          el.addEventListener('animationend', () => el.remove());
+        }
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      const stage1 = document.getElementById('stage1');
+      const stage2 = document.getElementById('stage2');
+      const stage3 = document.getElementById('stage3');
+      const stage4 = document.getElementById('stage4');
+
+      function transitionStage(fromEl, toEl, onShown) {
+        fromEl.classList.remove('visible');
+        setTimeout(() => {
+          fromEl.classList.remove('active');
+          toEl.classList.add('active');
+          void toEl.offsetWidth;
+          toEl.classList.add('visible');
+          if (typeof onShown === 'function') onShown();
+        }, 460);
+      }
+
+      /* ---------------------------------------------------------
+       * 4. STAGE 1: "Shoot the Hearts" Mini-Game
+       * --------------------------------------------------------- */
+      const gameWrap = document.getElementById('gameCanvasWrap');
+      const gameCanvas = document.getElementById('heartGameCanvas');
+      const gCtx = gameCanvas.getContext('2d');
+      const heartsCounter = document.getElementById('heartsCounter');
+      const progressFill = document.getElementById('progressFill');
+      const unlockOverlay = document.getElementById('unlockOverlay');
+
+      const TOTAL_HEARTS = 7;
+      const HEART_PALETTE = ['#F48FB1', '#C6284F', '#E86A8C', '#F7B2C4', '#D94366', '#E5B85C'];
+      const POP_WORDS = ['Yay!', 'Cute!', 'Got one!', 'Sweet!', 'Love you!'];
+
+      let canvasW = 360;
+      let canvasH = 320;
+      let gameActive = true;
+      let heartsHit = 0;
+      let targets = [];
+      let arrows = [];
+      let sparkles = [];
+      let bowAngle = -Math.PI / 2;
+      let gameTime = 0;
+
+      function resizeGameCanvas() {
+        const rect = gameWrap.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasW = rect.width;
+        canvasH = rect.height;
+        gameCanvas.width = Math.round(canvasW * dpr);
+        gameCanvas.height = Math.round(canvasH * dpr);
+        gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function getBowOrigin() {
+        return { x: canvasW / 2, y: canvasH - 30 };
+      }
+
+      function createTargets() {
+        targets = [];
+        const padX = Math.max(36, canvasW * 0.12);
+        const usableW = Math.max(120, canvasW - padX * 2);
+
+        for (let i = 0; i < TOTAL_HEARTS; i++) {
+          const row = i % 2;
+          const baseX = padX + (usableW * i) / (TOTAL_HEARTS - 1);
+          const baseY = row === 0 ? canvasH * 0.22 : canvasH * 0.42;
+          targets.push({
+            x: baseX,
+            y: baseY,
+            baseX,
+            baseY,
+            size: 19 + (i % 3) * 3,
+            color: HEART_PALETTE[i % HEART_PALETTE.length],
+            phase: i * 1.15,
+            bobAmp: 12 + (i % 3) * 5,
+            driftAmp: 10 + (i % 2) * 8,
+            alive: true
+          });
+        }
+      }
+
+      function spawnPopWord(x, y, text) {
+        const el = document.createElement('span');
+        el.className = 'pop-label';
+        el.textContent = text;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        gameWrap.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+      }
+
+      function spawnSparkles(x, y, color) {
+        for (let i = 0; i < 14; i++) {
+          const ang = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.3;
+          const spd = 1.6 + Math.random() * 2.8;
+          sparkles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 2.5 + Math.random() * 2.8,
+            life: 1,
+            color: i % 2 === 0 ? '#D4AF37' : color
+          });
+        }
+      }
+
+      function drawHeart(ctx, x, y, size, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.beginPath();
+        ctx.moveTo(0, size * 0.36);
+        ctx.bezierCurveTo(-size, -size * 0.35, -size * 0.56, -size * 1.06, 0, -size * 0.32);
+        ctx.bezierCurveTo(size * 0.56, -size * 1.06, size, -size * 0.35, 0, size * 0.36);
+        ctx.fillStyle = color;
+        ctx.shadowColor = 'rgba(155, 28, 60, 0.22)';
+        ctx.shadowBlur = 9;
+        ctx.fill();
+
+        // Soft glossy highlight
+        ctx.beginPath();
+        ctx.arc(-size * 0.32, -size * 0.36, size * 0.14, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.shadowBlur = 0;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawBow(origin, angle) {
+        gCtx.save();
+        gCtx.translate(origin.x, origin.y);
+        gCtx.rotate(angle + Math.PI / 2);
+
+        // Bowstring
+        gCtx.beginPath();
+        gCtx.moveTo(-27, 2);
+        gCtx.lineTo(0, 12);
+        gCtx.lineTo(27, 2);
+        gCtx.strokeStyle = 'rgba(212, 175, 55, 0.78)';
+        gCtx.lineWidth = 1.6;
+        gCtx.stroke();
+
+        // Golden bow arc
+        gCtx.beginPath();
+        gCtx.arc(0, 18, 31, Math.PI * 1.18, Math.PI * 1.82);
+        gCtx.strokeStyle = '#D4AF37';
+        gCtx.lineWidth = 4.4;
+        gCtx.lineCap = 'round';
+        gCtx.stroke();
+
+        // Nocked arrow preview
+        gCtx.beginPath();
+        gCtx.moveTo(0, 10);
+        gCtx.lineTo(0, -18);
+        gCtx.strokeStyle = '#C6284F';
+        gCtx.lineWidth = 2.4;
+        gCtx.stroke();
+
+        gCtx.beginPath();
+        gCtx.moveTo(0, -25);
+        gCtx.lineTo(-5.5, -14);
+        gCtx.lineTo(5.5, -14);
+        gCtx.closePath();
+        gCtx.fillStyle = '#E5B85C';
+        gCtx.fill();
+
+        gCtx.restore();
+      }
+
+      function drawArrow(arrow) {
+        gCtx.save();
+        gCtx.translate(arrow.x, arrow.y);
+        gCtx.rotate(arrow.angle + Math.PI / 2);
+
+        // Shaft
+        gCtx.beginPath();
+        gCtx.moveTo(0, 13);
+        gCtx.lineTo(0, -15);
+        gCtx.strokeStyle = '#C79E28';
+        gCtx.lineWidth = 2.6;
+        gCtx.lineCap = 'round';
+        gCtx.stroke();
+
+        // Fletching
+        gCtx.beginPath();
+        gCtx.moveTo(0, 10);
+        gCtx.lineTo(-5, 16);
+        gCtx.moveTo(0, 10);
+        gCtx.lineTo(5, 16);
+        gCtx.strokeStyle = '#C6284F';
+        gCtx.lineWidth = 2.2;
+        gCtx.stroke();
+
+        // Heart-shaped golden tip
+        gCtx.beginPath();
+        gCtx.moveTo(0, -21);
+        gCtx.lineTo(-6, -10);
+        gCtx.lineTo(0, -13);
+        gCtx.lineTo(6, -10);
+        gCtx.closePath();
+        gCtx.fillStyle = '#F3DF98';
+        gCtx.strokeStyle = '#D4AF37';
+        gCtx.lineWidth = 1;
+        gCtx.fill();
+        gCtx.stroke();
+
+        gCtx.restore();
+      }
+
+      function getPointerPos(clientX, clientY) {
+        const rect = gameWrap.getBoundingClientRect();
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function aimAt(px, py) {
+        const origin = getBowOrigin();
+        const dx = px - origin.x;
+        const dy = Math.min(-24, py - origin.y);
+        bowAngle = Math.atan2(dy, dx);
+      }
+
+      function shootAt(px, py) {
+        if (!gameActive || heartsHit >= TOTAL_HEARTS) return;
+        ensureAudio();
+
+        // Check if user tapped/clicked directly near a floating heart for super forgiving mobile play
+        let targetX = px;
+        let targetY = py;
+        let bestDist = 42;
+        for (let i = 0; i < targets.length; i++) {
+          const t = targets[i];
+          if (!t.alive) continue;
+          const d = Math.hypot(px - t.x, py - t.y);
+          if (d < bestDist) {
+            bestDist = d;
+            targetX = t.x;
+            targetY = t.y;
+          }
+        }
+
+        aimAt(targetX, targetY);
+        const origin = getBowOrigin();
+        const speed = 11.5;
+        arrows.push({
+          x: origin.x + Math.cos(bowAngle) * 18,
+          y: origin.y + Math.sin(bowAngle) * 18,
+          vx: Math.cos(bowAngle) * speed,
+          vy: Math.sin(bowAngle) * speed,
+          angle: bowAngle
+        });
+        playChime(700, 0, 0.22, 0.03);
+      }
+
+      function updateProgressUI() {
+        heartsCounter.textContent = `Hearts Hit: ${heartsHit} / ${TOTAL_HEARTS}`;
+        const pct = Math.min(100, (heartsHit / TOTAL_HEARTS) * 100);
+        progressFill.style.width = `${pct}%`;
+
+        if (heartsHit >= TOTAL_HEARTS) {
+          gameActive = false;
+          unlockOverlay.classList.add('show');
+          const rect = gameWrap.getBoundingClientRect();
+          createBurst(
+            rect.left + rect.width / 2,
+            rect.top + rect.height / 2,
+            ['❤️', '💖', '✨', '🎀', '❄️'],
+            24,
+            170
+          );
+          playMelody();
+          setTimeout(() => {
+            transitionStage(stage1, stage2);
+          }, 1150);
+        }
+      }
+
+      function gameLoop() {
+        gameTime += 0.025;
+        gCtx.clearRect(0, 0, canvasW, canvasH);
+
+        // Draw subtle dotted aiming guide when active
+        if (gameActive) {
+          const origin = getBowOrigin();
+          gCtx.save();
+          gCtx.setLineDash([4, 7]);
+          gCtx.beginPath();
+          gCtx.moveTo(origin.x, origin.y);
+          gCtx.lineTo(
+            origin.x + Math.cos(bowAngle) * 90,
+            origin.y + Math.sin(bowAngle) * 90
+          );
+          gCtx.strokeStyle = 'rgba(212, 175, 55, 0.42)';
+          gCtx.lineWidth = 1.6;
+          gCtx.stroke();
+          gCtx.restore();
+        }
+
+        // Update & draw floating hearts
+        for (let i = 0; i < targets.length; i++) {
+          const t = targets[i];
+          if (!t.alive) continue;
+          t.x = t.baseX + Math.sin(gameTime * 0.9 + t.phase) * t.driftAmp;
+          t.y = t.baseY + Math.cos(gameTime * 1.3 + t.phase) * t.bobAmp;
+          drawHeart(gCtx, t.x, t.y, t.size, t.color);
+        }
+
+        // Update & draw arrows + generous collision detection
+        for (let i = arrows.length - 1; i >= 0; i--) {
+          const a = arrows[i];
+          a.x += a.vx;
+          a.y += a.vy;
+          drawArrow(a);
+
+          let hit = false;
+          for (let j = 0; j < targets.length; j++) {
+            const t = targets[j];
+            if (!t.alive) continue;
+            const dist = Math.hypot(a.x - t.x, a.y - t.y);
+            if (dist < t.size + 18) {
+              t.alive = false;
+              hit = true;
+              heartsHit += 1;
+              spawnSparkles(t.x, t.y, t.color);
+              spawnPopWord(t.x, t.y - 12, POP_WORDS[(heartsHit - 1) % POP_WORDS.length]);
+              playChime(587.33 + heartsHit * 58, 0, 0.48, 0.05);
+              playChime(880 + heartsHit * 52, 0.06, 0.52, 0.036);
+              updateProgressUI();
+              break;
+            }
+          }
+
+          if (hit || a.y < -40 || a.x < -40 || a.x > canvasW + 40) {
+            arrows.splice(i, 1);
+          }
+        }
+
+        // Update & draw sparkles
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const s = sparkles[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.05;
+          s.life -= 0.032;
+          if (s.life <= 0) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+          gCtx.globalAlpha = s.life;
+          gCtx.beginPath();
+          gCtx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
+          gCtx.fillStyle = s.color;
+          gCtx.fill();
+          gCtx.globalAlpha = 1;
+        }
+
+        drawBow(getBowOrigin(), bowAngle);
+        requestAnimationFrame(gameLoop);
+      }
+
+      function resetGame() {
+        gameActive = true;
+        heartsHit = 0;
+        arrows = [];
+        sparkles = [];
+        bowAngle = -Math.PI / 2;
+        unlockOverlay.classList.remove('show');
+        heartsCounter.textContent = `Hearts Hit: 0 / ${TOTAL_HEARTS}`;
+        progressFill.style.width = '0%';
+        resizeGameCanvas();
+        createTargets();
+      }
+
+      // Unified Pointer Events (smooth on both PC mouse & mobile touch)
+      gameWrap.addEventListener('pointermove', (e) => {
+        if (!gameActive) return;
+        const pos = getPointerPos(e.clientX, e.clientY);
+        aimAt(pos.x, pos.y);
+      });
+
+      gameWrap.addEventListener('pointerdown', (e) => {
+        if (!gameActive) return;
+        e.preventDefault();
+        const pos = getPointerPos(e.clientX, e.clientY);
+        shootAt(pos.x, pos.y);
+      });
+
+      window.addEventListener('resize', () => {
+        resizeSnow();
+        resizeGameCanvas();
+        if (gameActive) {
+          const padX = Math.max(36, canvasW * 0.12);
+          const usableW = Math.max(120, canvasW - padX * 2);
+          targets.forEach((t, i) => {
+            t.baseX = padX + (usableW * i) / (TOTAL_HEARTS - 1);
+            t.baseY = i % 2 === 0 ? canvasH * 0.22 : canvasH * 0.42;
+          });
+        }
+      });
+
+      /* ---------------------------------------------------------
+       * 5. STAGE 2: 3-Tap Gift Box
+       * --------------------------------------------------------- */
+      const giftBtn = document.getElementById('giftBtn');
+      const giftBox = document.getElementById('giftBox');
+      const giftHint = document.getElementById('giftHint');
+      const dots = [
+        document.getElementById('dot1'),
+        document.getElementById('dot2'),
+        document.getElementById('dot3')
+      ];
+      let giftTaps = 0;
+      let giftOpened = false;
+
+      giftBtn.addEventListener('click', () => {
+        if (giftOpened) return;
+        ensureAudio();
+        giftTaps += 1;
+
+        const rect = giftBox.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        if (giftTaps <= 3) {
+          dots[giftTaps - 1].classList.add('filled');
+        }
+
+        if (giftTaps === 1) {
+          giftBox.classList.remove('shake-1', 'shake-2');
+          void giftBox.offsetWidth;
+          giftBox.classList.add('shake-1');
+          giftHint.textContent = '2 more taps to open!';
+          createBurst(cx, cy, ['✨', '💗', '🎀'], 8, 95);
+          playChime(523.25, 0, 0.35, 0.045);
+        } else if (giftTaps === 2) {
+          giftBox.classList.remove('shake-1', 'shake-2');
+          void giftBox.offsetWidth;
+          giftBox.classList.add('shake-2');
+          giftHint.textContent = 'One last tap!';
+          createBurst(cx, cy, ['✨', '❤️', '❄️'], 12, 115);
+          playChime(659.25, 0, 0.38, 0.05);
+        } else if (giftTaps >= 3) {
+          giftOpened = true;
+          giftBox.classList.add('open');
+          giftHint.textContent = 'Surprise!';
+          createBurst(cx, cy - 20, ['❤️', '💖', '✨', '🎄', '❄️'], 22, 165);
+          playMelody();
+          setTimeout(() => transitionStage(stage2, stage3), 850);
+        }
+      });
+
+      /* ---------------------------------------------------------
+       * 6. STAGE 3: Wax-Sealed Envelope
+       * --------------------------------------------------------- */
+      const envelopeBtn = document.getElementById('envelopeBtn');
+      let envelopeOpened = false;
+
+      envelopeBtn.addEventListener('click', () => {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+        ensureAudio();
+        envelopeBtn.classList.add('opening');
+        const rect = envelopeBtn.getBoundingClientRect();
+        createBurst(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+          ['❤️', '✨', '💌', '💗'],
+          16,
+          135
+        );
+        playChime(587.33, 0, 0.55, 0.045);
+        playChime(880, 0.1, 0.65, 0.04);
+        setTimeout(() => transitionStage(stage3, stage4), 1050);
+      });
+
+      /* ---------------------------------------------------------
+       * 7. STAGE 4: Send a Hug & Play Again
+       * --------------------------------------------------------- */
+      const hugBtn = document.getElementById('hugBtn');
+      const hugBtnText = document.getElementById('hugBtnText');
+      const replayBtn = document.getElementById('replayBtn');
+
+      hugBtn.addEventListener('click', () => {
+        ensureAudio();
+        const rect = hugBtn.getBoundingClientRect();
+        createBurst(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+          ['❤️', '💖', '🤗', '✨', '💗'],
+          20,
+          185
+        );
+        hugBtn.classList.add('sent');
+        hugBtnText.textContent = 'Hug Sent! Always Yours';
+        playHugChord();
+        showToast('Pulling you closer... Merry Christmas, mine.');
+      });
+
+      replayBtn.addEventListener('click', () => {
+        giftTaps = 0;
+        giftOpened = false;
+        envelopeOpened = false;
+        giftBox.classList.remove('open', 'shake-1', 'shake-2');
+        dots.forEach((d) => d.classList.remove('filled'));
+        giftHint.textContent = 'Tap the gift to unwrap it!';
+        envelopeBtn.classList.remove('opening');
+        hugBtn.classList.remove('sent');
+        hugBtnText.textContent = 'Send a Hug';
+
+        transitionStage(stage4, stage1, () => {
+          resetGame();
+        });
+      });
+
+      /* ---------------------------------------------------------
+       * 8. Boot Everything Cleanly
+       * --------------------------------------------------------- */
+      initSnow();
+      animateSnow();
+      resetGame();
+      gameLoop();
+    })();
+  </script>
+</body>
+</html>
